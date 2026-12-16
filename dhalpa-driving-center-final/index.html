@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dhalpa Driving Center | Learn to Drive with Confidence</title>
+  <meta name="description" content="Dhalpa Driving Center offers practical bike, scooter and car driving training in Nepal with friendly guidance and flexible packages.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+  <link rel="apple-touch-icon" href="assets/images/logo.png">
+  <meta name="theme-color" content="#14171a">
+  <!-- Tailwind CSS (compiled, minified) + the site's own styles -->
+  <link rel="stylesheet" href="assets/css/tailwind.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/art.js" defer></script>
+  <script src="assets/js/packages.js" defer></script>
+  <script src="assets/js/road-animation.js" defer></script>
+  <script src="assets/js/hero-slider.js" defer></script>
+  <script src="assets/js/contact.js" defer></script>
+</head>
+<body class="pt-20 antialiased">
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <!-- ============ NAVIGATION ============ -->
+  <header class="site-header fixed inset-x-0 top-0 z-50" data-site-header>
+    <nav class="container-x flex h-20 items-center justify-between gap-4" aria-label="Main navigation">
+      <a href="index.html" class="brand" aria-label="Dhalpa Driving Center home">
+        <img src="assets/images/logo.png" alt="" width="52" height="52" class="brand-logo">
+        <span class="brand-name">Dhalpa Driving Center</span>
+      </a>
+      <ul class="hidden items-center gap-7 md:flex">
+        <li><a href="index.html" class="nav-link" aria-current="page">Home</a></li>
+        <li><a href="packages.html" class="nav-link">Packages</a></li>
+        <li><a href="about.html" class="nav-link">About Us</a></li>
+        <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="flex items-center gap-3">
+        <a href="packages.html" class="btn btn-primary btn-sm hidden sm:inline-flex">Enroll Now</a>
+        <button type="button" class="hamburger md:hidden" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+    <!-- Mobile menu: animated with grid-template-rows in style.css -->
+    <div id="mobile-menu" class="mobile-menu md:hidden" data-mobile-menu inert>
+      <div>
+        <ul class="container-x flex flex-col gap-1 pb-6">
+          <li><a href="index.html" class="mobile-link" aria-current="page">Home</a></li>
+          <li><a href="packages.html" class="mobile-link">Packages</a></li>
+          <li><a href="about.html" class="mobile-link">About Us</a></li>
+          <li><a href="gallery.html" class="mobile-link">Gallery</a></li>
+          <li><a href="contact.html" class="mobile-link">Contact</a></li>
+          <li class="pt-3"><a href="packages.html" class="btn btn-primary w-full">Enroll Now</a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HERO (slideshow) ============ -->
+    <section class="hero-dark relative overflow-hidden" aria-labelledby="hero-title">
+      <div class="container-x grid min-h-[calc(100svh-5rem)] items-center gap-10 py-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14 lg:py-16">
+        <div>
+          <p class="eyebrow hero-rise" style="--hero-delay:0ms">Dhalpa Driving Center &middot; Kirtipur</p>
+          <h1 id="hero-title" class="section-title hero-rise mt-4 text-[clamp(2.6rem,6vw,4.6rem)]" style="--hero-delay:120ms">
+            Learn to drive with confidence.
+          </h1>
+          <p class="lead hero-rise mt-6 max-w-xl" style="--hero-delay:240ms">
+            Car, bike and scooter training with friendly guidance and flexible packages.
+          </p>
+          <div class="hero-rise mt-10 flex flex-wrap gap-4" style="--hero-delay:360ms">
+            <a href="packages.html" class="btn btn-primary">Explore Packages</a>
+            <a href="#contact" class="btn btn-outline-light">Contact Us</a>
+          </div>
+        </div>
+        <!-- Slides are defined in assets/js/hero-slider.js (HERO_SLIDES) -->
+        <div class="hero-slider hero-rise" style="--hero-delay:200ms" data-hero-slider role="region" aria-roledescription="carousel" aria-label="Training at Dhalpa Driving Center">
+          <div class="hs-viewport" aria-live="off"></div>
+          <div class="hs-controls">
+            <button type="button" class="hs-btn" data-hs-prev aria-label="Previous slide"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+            <button type="button" class="hs-btn" data-hs-next aria-label="Next slide"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+            <div class="hs-dots"></div>
+            <button type="button" class="hs-btn hs-pause" data-hs-pause aria-pressed="false" aria-label="Pause slideshow"><svg class="i-pause" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg><svg class="i-play" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+          </div>
+          <!-- Opens the video popup below (the video is set by HERO_VIDEO in assets/js/hero-slider.js) -->
+          <div class="hs-watch-row">
+            <button type="button" class="btn btn-primary hs-watch" data-hs-watch aria-haspopup="dialog">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              <span>Watch video</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ QUICK HIGHLIGHTS ============ -->
+    <section class="py-20 md:py-24" aria-labelledby="highlights-title">
+      <div class="container-x">
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <p class="eyebrow">Why learners choose us</p>
+          <h2 id="highlights-title" class="section-title mt-3">Everything you need to start driving</h2>
+        </div>
+        <div class="mt-14 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+          <article class="card card-hover reveal p-7" data-stagger>
+            <span class="grid h-12 w-12 place-items-center rounded-2xl bg-blue-soft text-accent">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+            </span>
+            <h3 class="mt-5 text-lg font-bold text-navy">Step-by-Step Guidance</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">Learn from instructors who guide you step by step, from your first gear change to confident road use.</p>
+          </article>
+          <article class="card card-hover reveal p-7" data-stagger>
+            <span class="grid h-12 w-12 place-items-center rounded-2xl bg-blue-soft text-accent">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 14.5V21M9.6 13.2 3.6 10.2M14.4 13.2l6-3"/></svg>
+            </span>
+            <h3 class="mt-5 text-lg font-bold text-navy">Practical Training</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">Hands-on sessions on the road, focused on real traffic situations rather than theory alone.</p>
+          </article>
+          <article class="card card-hover reveal p-7" data-stagger>
+            <span class="grid h-12 w-12 place-items-center rounded-2xl bg-blue-soft text-accent">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+            </span>
+            <h3 class="mt-5 text-lg font-bold text-navy">Flexible Packages</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">Choose a bike, scooter or car package that fits your schedule and learning pace.</p>
+          </article>
+          <article class="card card-hover reveal p-7" data-stagger>
+            <span class="grid h-12 w-12 place-items-center rounded-2xl bg-blue-soft text-accent">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12c0 4.4-3.6 8-8 8a8 8 0 0 1-7.5-5.2L3 17l1.2-3.6A8 8 0 1 1 20 12Z"/><path d="M9 10h.01M15 10h.01M9 14c.8.9 1.9 1.3 3 1.3s2.2-.4 3-1.3"/></svg>
+            </span>
+            <h3 class="mt-5 text-lg font-bold text-navy">Friendly Learning Environment</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">A calm, supportive atmosphere where you can ask questions and learn without pressure.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PACKAGES (same selector as packages.html, driven by packages.js) ============ -->
+    <section id="packages" class="bg-sky py-20 md:py-24" aria-labelledby="popular-title">
+      <div class="container-x">
+        <div class="reveal max-w-2xl">
+          <p class="eyebrow">Packages</p>
+          <h2 id="popular-title" class="section-title mt-3">Find Your Driving Package</h2>
+          <p class="lead mt-4">Pick a vehicle. Tap Interested and WhatsApp opens with the package details filled in.</p>
+        </div>
+        <div class="mt-10">
+        <div class="vsel" role="group" aria-label="Vehicle type">
+          <button type="button" class="vsel-btn" data-vehicle-select="bike" aria-pressed="true">
+            <span class="vsel-art" aria-hidden="true"><svg viewBox="0 0 160 70" focusable="false"><use href="#dd-scooter"/></svg></span>
+            <span><strong>Bike / Scooter</strong><small>1 Hour or 30 Minute sessions</small></span>
+          </button>
+          <button type="button" class="vsel-btn" data-vehicle-select="car" aria-pressed="false">
+            <span class="vsel-art" aria-hidden="true"><svg viewBox="0 0 160 70" focusable="false"><use href="#dd-car"/></svg></span>
+            <span><strong>Car</strong><small>1 Hour sessions</small></span>
+          </button>
+        </div>
+
+        <div id="session-selector" class="mt-8">
+          <p class="font-bold text-navy" id="session-label">Session duration</p>
+          <div class="segment mt-3" role="group" aria-labelledby="session-label" data-session-buttons></div>
+        </div>
+
+        <h3 id="package-browser-title" class="mt-12 text-[clamp(1.5rem,2.6vw,2rem)] font-extrabold text-navy">Bike / Scooter packages</h3>
+        <div id="package-grid" class="pk-grid mt-8" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WHY CHOOSE US ============ -->
+    <section class="py-20 md:py-28" aria-labelledby="why-title">
+      <div class="container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+        <!-- IMAGE: training-car-interior.webp (replace the file or change the name here) -->
+        <div data-media="training-car-interior.webp"
+             data-alt="Two men smiling from inside a training car at Dhalpa Driving Center"
+             data-aspect="aspect-[4/3]"
+             class="reveal shadow-xl"></div>
+        <div class="reveal">
+          <p class="eyebrow">Why Choose Us?</p>
+          <h2 id="why-title" class="section-title mt-3">Training built around the learner</h2>
+          <ul class="mt-10 space-y-7">
+            <li class="flex gap-4">
+              <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-navy text-white">
+                <svg class="icon h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>
+              </span>
+              <div>
+                <h3 class="font-bold text-navy">Practical, road-focused lessons</h3>
+                <p class="mt-1 text-muted">Each session builds on the last, with clear goals for every lesson.</p>
+              </div>
+            </li>
+            <li class="flex gap-4">
+              <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-navy text-white">
+                <svg class="icon h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>
+              </span>
+              <div>
+                <h3 class="font-bold text-navy">Patient, friendly guidance</h3>
+                <p class="mt-1 text-muted">Nervous beginners and returning learners are both welcome here.</p>
+              </div>
+            </li>
+            <li class="flex gap-4">
+              <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-navy text-white">
+                <svg class="icon h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>
+              </span>
+              <div>
+                <h3 class="font-bold text-navy">Packages for bikes, scooters and cars</h3>
+                <p class="mt-1 text-muted">Pick the vehicle you want to learn on and see only the packages that match.</p>
+              </div>
+            </li>
+            <li class="flex gap-4">
+              <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-navy text-white">
+                <svg class="icon h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>
+              </span>
+              <div>
+                <h3 class="font-bold text-navy">Easy to reach</h3>
+                <p class="mt-1 text-muted">Ask a question on WhatsApp or send a message through our contact form.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ YOUR DRIVING JOURNEY (scroll-linked road + motorcycle) ============ -->
+    <section id="journey" class="bg-sky py-20 md:py-28" aria-labelledby="journey-title">
+      <div class="container-x">
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <p class="eyebrow">Your Driving Journey</p>
+          <h2 id="journey-title" class="section-title mt-3">Four steps from first contact to first lesson</h2>
+          
+        </div>
+
+        <div class="mt-14 grid grid-cols-[88px_1fr] items-start gap-x-5 md:grid-cols-[104px_1fr] lg:grid-cols-2 lg:gap-x-16">
+          <!-- Road column: sticky so the road stays in view while you scroll the steps.
+               road-animation.js draws the road and moves the motorcycle. -->
+          <div class="journey-road-col order-1 h-[70vh] lg:order-2 lg:h-[78vh] lg:max-h-[780px]">
+            <svg id="journey-road-svg" class="road-svg" viewBox="0 0 80 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+              <defs>
+                <!-- Mask that reveals the dashed centre line along with the road -->
+                <mask id="road-reveal-mask" maskUnits="userSpaceOnUse" x="-200" y="-200" width="900" height="1400">
+                  <path id="road-mask-path" fill="none" stroke="#fff" stroke-linecap="round"/>
+                </mask>
+              </defs>
+              <!-- Unrevealed road preview -->
+              <path id="road-ghost" class="road-ghost" stroke-linecap="butt"/>
+              <!-- Road edge and asphalt (stroke-dashoffset animated by JavaScript) -->
+              <path id="road-shoulder" class="road-shoulder" stroke-linecap="butt"/>
+              <path id="road-asphalt" class="road-asphalt" stroke-linecap="butt"/>
+              <!-- Dashed centre line, revealed through the mask -->
+              <g mask="url(#road-reveal-mask)">
+                <path id="road-center" class="road-center" stroke-linecap="butt"/>
+              </g>
+              <!-- Route markers (generated by road-animation.js) -->
+              <g id="road-markers"></g>
+              <!-- Motorcycle: top-down SVG sprite facing up; position and rotation set by JavaScript -->
+              <g id="road-bike" class="road-bike">
+                <g>
+                  <ellipse cx="2" cy="2" rx="8" ry="15" fill="#14171a" opacity="0.18"/>
+                  <rect x="-3.6" y="-17" width="7.2" height="12" rx="3" fill="#0f172a"/>
+                  <rect x="-3.6" y="5" width="7.2" height="12" rx="3" fill="#0f172a"/>
+                  <path d="M-4 -7Q0 -9 4 -7L4.5 6Q0 9 -4.5 6Z" fill="#ff6a13"/>
+                  <ellipse cx="0" cy="-1" rx="3.6" ry="5" fill="#14171a"/>
+                  <circle cx="0" cy="-7" r="3" fill="#f8fafc" stroke="#14171a" stroke-width="0.8"/>
+                  <rect x="-7.5" y="-10" width="15" height="2" rx="1" fill="#334155"/>
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Journey steps. Each step gets the is-active class when the bike reaches it. -->
+          <ol class="order-2 space-y-6 md:space-y-8 lg:order-1 lg:space-y-12 lg:py-10">
+            <li class="journey-step flex gap-4 md:gap-6" data-journey-step>
+              <span class="step-num">1</span>
+              <div>
+                <h3 class="text-lg font-bold text-navy md:text-xl">Choose Your Vehicle</h3>
+                <p class="mt-1 text-sm leading-relaxed text-muted md:text-base">Decide whether you want bike or scooter training, or car training.</p>
+              </div>
+            </li>
+            <li class="journey-step flex gap-4 md:gap-6" data-journey-step>
+              <span class="step-num">2</span>
+              <div>
+                <h3 class="text-lg font-bold text-navy md:text-xl">Select Your Package</h3>
+                <p class="mt-1 text-sm leading-relaxed text-muted md:text-base">Compare packages and choose the one that suits your schedule.</p>
+              </div>
+            </li>
+            <li class="journey-step flex gap-4 md:gap-6" data-journey-step>
+              <span class="step-num">3</span>
+              <div>
+                <h3 class="text-lg font-bold text-navy md:text-xl">Contact Our Center</h3>
+                <p class="mt-1 text-sm leading-relaxed text-muted md:text-base">Reach us on WhatsApp or the contact form to ask questions and book.</p>
+              </div>
+            </li>
+            <li class="journey-step flex gap-4 md:gap-6" data-journey-step>
+              <span class="step-num">4</span>
+              <div>
+                <h3 class="text-lg font-bold text-navy md:text-xl">Start Your Driving Training</h3>
+                <p class="mt-1 text-sm leading-relaxed text-muted md:text-base">Begin practical lessons with friendly instructor guidance.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TEAM (names only, no photos) ============ -->
+    <section class="py-20 md:py-28" aria-labelledby="team-title">
+      <div class="container-x">
+        <div class="reveal max-w-2xl">
+          <p class="eyebrow">Our Team</p>
+          <h2 id="team-title" class="section-title mt-3">The people behind Dhalpa</h2>
+        </div>
+        <div class="mt-12 grid gap-5 lg:grid-cols-[1.3fr_1fr_1fr]">
+          <article class="plate plate-lead reveal"><p class="plate-role">Owner</p><h3 class="plate-name">Rajesh Maharjan</h3></article>
+          <article class="plate reveal" data-stagger><p class="plate-role">Co-founder</p><h3 class="plate-name">Kalpana KC</h3></article>
+          <article class="plate reveal" data-stagger><p class="plate-role">Co-founder</p><h3 class="plate-name">Kishor Maharjan</h3></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TESTIMONIALS (real learner reviews) ============ -->
+    <section class="bg-sky py-20 md:py-28" aria-labelledby="testimonials-title">
+      <div class="container-x">
+        <div class="reveal max-w-2xl">
+          <p class="eyebrow">Learner Stories</p>
+          <h2 id="testimonials-title" class="section-title mt-3">What learners say</h2>
+          <p class="lead mt-4">Real words from people who learned with us.</p>
+        </div>
+        <div class="mt-12 grid gap-5 lg:grid-cols-3">
+          <figure class="rev rev-dark lg:row-span-2 reveal" data-stagger>
+            <span class="rev-mark" aria-hidden="true">&ldquo;</span>
+            <p class="rev-chips"><span class="chip chip-accent">Car and bike</span></p>
+            <blockquote class="rev-text">Thank you for your guidance have passed car and bike liecence Best driving center for car bike and scooter training<br>Have biggest field and space &#10084;&#127881;&#10084;&#129392;</blockquote>
+            <figcaption class="rev-by"><span class="rev-av" aria-hidden="true">K</span><span><strong>Khadak Bista</strong><small>1 review &middot; a month ago</small></span></figcaption>
+          </figure>
+          <figure class="rev  reveal" data-stagger>
+            <span class="rev-mark" aria-hidden="true">&ldquo;</span>
+            <p class="rev-chips"><span class="chip">Bike, first attempt</span></p>
+            <blockquote class="rev-text">Excellent service have big ground for basic level learner I am soo happy i have got Bike trail pass at first attempt thank you sooo much for your guidance</blockquote>
+            <figcaption class="rev-by"><span class="rev-av" aria-hidden="true">G</span><span><strong>Gobinda Bhandari</strong><small>1 review &middot; 9 months ago</small></span></figcaption>
+          </figure>
+          <figure class="rev  reveal" data-stagger>
+            <span class="rev-mark" aria-hidden="true">&ldquo;</span>
+            <p class="rev-chips"><span class="chip">Car, first attempt</span></p>
+            <blockquote class="rev-text">I have got Cart trail pass at first attempt &#129392;&#129392;&#129392;Thank you very much for guiding me properly &hellip;</blockquote>
+            <figcaption class="rev-by"><span class="rev-av" aria-hidden="true">P</span><span><strong>Prashant Thapa</strong><small>1 review &middot; 7 months ago</small></span></figcaption>
+          </figure>
+          <figure class="rev lg:col-span-2 reveal" data-stagger>
+            <span class="rev-mark" aria-hidden="true">&ldquo;</span>
+            
+            <blockquote class="rev-text">Best driving center.<br>Please visit there I strongly recommend for everyone who want to learn from basic to advanced.</blockquote>
+            <figcaption class="rev-by"><span class="rev-av" aria-hidden="true">A</span><span><strong>Amrit Kc</strong><small>2 reviews &middot; edited a year ago</small></span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT (last section before the footer) ============ -->
+    <section id="contact" class="py-20 md:py-28" aria-labelledby="contact-home-title">
+      <div class="container-x grid gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-14">
+        <div class="contact-panel reveal">
+          <p class="eyebrow">Contact</p>
+          <h2 id="contact-home-title" class="mt-3 text-[clamp(2rem,4vw,3rem)] font-extrabold leading-tight tracking-tight text-white">Ready to start driving?</h2>
+          <p class="mt-4 text-white/80">Message us on WhatsApp, call, or send an inquiry.</p>
+          <dl class="contact-list">
+            <div><dt>Phone</dt><dd><a href="tel:+9779823383138">+977 9823383138</a></dd></div>
+            <div><dt>Address</dt><dd>Chhugaun Chowk, Kirtipur, Nepal</dd></div>
+          </dl>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="https://wa.me/9779823383138?text=Hello%20Dhalpa%20Driving%20Center%2C%20I%20would%20like%20to%20ask%20about%20your%20driving%20lessons." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">Chat on WhatsApp</a>
+            <a href="https://www.google.com.np/maps/place/Dhalpa+Driving+Center/@27.6712195,85.2683026,17z/data=!4m16!1m9!3m8!1s0x39eb230fda85e82d:0x4fcff7fc87fcc638!2sDhalpa+Driving+Center!8m2!3d27.6712089!4d85.2708764!9m1!1b1!16s%2Fg%2F11mlc6qst6!3m5!1s0x39eb230fda85e82d:0x4fcff7fc87fcc638!8m2!3d27.6712089!4d85.2708764!16s%2Fg%2F11mlc6qst6?entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light">Open in Google Maps</a>
+          </div>
+        </div>
+        <div class="card reveal p-7 md:p-9">
+          <h3 class="text-2xl font-extrabold text-navy">Send an inquiry</h3>
+          <p class="mt-3 text-sm leading-relaxed text-muted">This opens WhatsApp with your message filled in. Press send there to finish. This website does not store your details.</p>
+          <form id="contact-form" class="mt-6 space-y-5" novalidate>
+            <div>
+              <label for="contact-name" class="block text-sm font-semibold text-navy">Full Name <span class="text-red-600" aria-hidden="true">*</span></label>
+              <input id="contact-name" name="name" type="text" autocomplete="name" required aria-required="true" aria-describedby="contact-name-error"
+                     class="mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-ink focus:border-[#ff6a13] focus:outline-none">
+              <p id="contact-name-error" class="mt-1.5 hidden text-sm text-red-600" data-error-for="name"></p>
+            </div>
+
+            <div>
+              <label for="contact-phone" class="block text-sm font-semibold text-navy">Phone Number <span class="text-red-600" aria-hidden="true">*</span></label>
+              <input id="contact-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required aria-required="true" aria-describedby="contact-phone-error" placeholder="98XXXXXXXX"
+                     class="mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-ink focus:border-[#ff6a13] focus:outline-none">
+              <p id="contact-phone-error" class="mt-1.5 hidden text-sm text-red-600" data-error-for="phone"></p>
+            </div>
+
+            <div>
+              <label for="contact-interest" class="block text-sm font-semibold text-navy">Interested In</label>
+              <select id="contact-interest" name="interestedIn" aria-describedby="contact-interest-error"
+                      class="mt-2 w-full cursor-pointer rounded-xl border border-slate-200 bg-white px-4 py-3 text-ink focus:border-[#ff6a13] focus:outline-none">
+                <option value="Bike / Scooter">Bike / Scooter</option>
+                <option value="Car">Car</option>
+                <option value="General Inquiry" selected>General Inquiry</option>
+              </select>
+              <p id="contact-interest-error" class="mt-1.5 hidden text-sm text-red-600" data-error-for="interestedIn"></p>
+            </div>
+
+            <div>
+              <label for="contact-message" class="block text-sm font-semibold text-navy">Message <span class="text-red-600" aria-hidden="true">*</span></label>
+              <textarea id="contact-message" name="message" rows="5" required aria-required="true" aria-describedby="contact-message-error"
+                        class="mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-ink focus:border-[#ff6a13] focus:outline-none"></textarea>
+              <p id="contact-message-error" class="mt-1.5 hidden text-sm text-red-600" data-error-for="message"></p>
+            </div>
+
+            <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <button type="submit" class="btn btn-whatsapp">Send via WhatsApp</button>
+              <a id="whatsapp-fallback" href="https://wa.me/9779823383138" target="_blank" rel="noopener noreferrer" class="hidden text-sm font-semibold text-accent underline underline-offset-4">Open WhatsApp manually</a>
+            </div>
+            <p id="contact-status" class="text-sm text-muted" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="bg-navy pb-8 pt-16 text-white/80">
+    <div class="container-x grid gap-10 md:grid-cols-3">
+      <div>
+        <a href="index.html" class="brand" aria-label="Dhalpa Driving Center home">
+          <img src="assets/images/logo.png" alt="" width="64" height="64" class="brand-logo footer-logo">
+          <span class="text-base font-extrabold text-white">Dhalpa Driving Center</span>
+        </a>
+        <p class="mt-4 text-sm leading-relaxed">Car, bike and scooter driving training in Kirtipur, Nepal.</p>
+      </div>
+      <nav aria-label="Footer navigation">
+        <h2 class="footer-h">Explore</h2>
+        <ul class="mt-4 space-y-2 text-sm">
+          <li><a href="index.html" class="hover:text-white">Home</a></li>
+          <li><a href="packages.html" class="hover:text-white">Packages</a></li>
+          <li><a href="about.html" class="hover:text-white">About Us</a></li>
+          <li><a href="gallery.html" class="hover:text-white">Gallery</a></li>
+          <li><a href="contact.html" class="hover:text-white">Contact</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 class="footer-h">Contact</h2>
+        <ul class="mt-4 space-y-2 text-sm">
+          <li>Phone: <a href="tel:+9779823383138" class="text-white hover:underline">+977 9823383138</a></li>
+          <li>WhatsApp: <a href="https://wa.me/9779823383138" target="_blank" rel="noopener noreferrer" class="text-white hover:underline">Chat with us</a></li>
+          <li>Location: <a href="https://www.google.com.np/maps/place/Dhalpa+Driving+Center/@27.6712195,85.2683026,17z/data=!4m16!1m9!3m8!1s0x39eb230fda85e82d:0x4fcff7fc87fcc638!2sDhalpa+Driving+Center!8m2!3d27.6712089!4d85.2708764!9m1!1b1!16s%2Fg%2F11mlc6qst6!3m5!1s0x39eb230fda85e82d:0x4fcff7fc87fcc638!8m2!3d27.6712089!4d85.2708764!16s%2Fg%2F11mlc6qst6?entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="text-white hover:underline">Chhugaun Chowk, Kirtipur, Nepal</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container-x mt-12 border-t border-white/15 pt-6 text-sm">
+      <p>&copy; <span data-year>2026</span> Dhalpa Driving Center. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp button -->
+  <a href="https://wa.me/9779823383138?text=Hello%2C%20I%20would%20like%20to%20know%20more%20about%20your%20driving%20packages."
+     class="wa-float" target="_blank" rel="noopener noreferrer" aria-label="Chat with Dhalpa Driving Center on WhatsApp">
+    <svg class="h-7 w-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5 5 0 0 0 1 2.7 11.4 11.4 0 0 0 4.4 3.9c2.1.9 2.5.7 3 .7a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>
+  </a>
+
+  <!-- Back to top button (shown after scrolling, see main.js) -->
+  <button type="button" class="to-top" data-back-to-top aria-label="Back to top">
+    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+
+  <!-- ============ VIDEO POPUP ============
+       Opened by the "Watch video" button. The YouTube player is created only when the popup opens
+       and removed when it closes (which also stops the video). Close with the X, the Escape key,
+       or by clicking the dark area. -->
+  <dialog class="video-modal" id="video-modal" aria-label="Dhalpa Driving Center video">
+    <button type="button" class="video-modal-close" data-video-close aria-label="Close video">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div class="video-modal-inner">
+      <div class="video-modal-frame" data-video-body></div>
+      <p class="video-modal-link"><a data-video-link href="https://www.youtube.com/watch?v=kTnJw7SqNJ0" target="_blank" rel="noopener noreferrer">Not playing? Watch on YouTube</a></p>
+    </div>
+  </dialog>
+</body>
+</html>
