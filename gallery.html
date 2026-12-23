@@ -66,21 +66,17 @@
       </div>
     </section>
 
-      <!-- ============ FEATURED PRACTICE VIDEOS ============ -->
-      <section class="py-14 md:py-20" aria-label="Practice videos">
-        <div class="container-x">
-          <p class="mb-4 font-semibold">Trial Practice video &amp; Beginner Practice video</p>
-          <!-- Filled from FEATURED_VIDEOS in assets/js/gallery.js -->
-          <div id="featured-videos" class="grid gap-8 md:grid-cols-2"></div>
-        </div>
-      </section>
-          <!-- ============ GALLERY GRID ============ -->
-          <section class="py-14 md:py-20" aria-label="Photo gallery">
-            <div class="container-x">
-              <!-- Grid cards are generated from GALLERY_ITEMS in assets/js/gallery.js -->
-              <div id="gallery-grid" class="gallery-masonry"></div>
+         <!-- ============ FEATURED PRACTICE VIDEOS ============ -->
+        <section class="py-14 md:py-20" aria-label="Practice videos">
+          <div class="container-x">
+            <div class="mb-4 flex items-center justify-between gap-8 text-sm font-semibold md:grid md:grid-cols-2">
+              <span class="text-[#ff6a00]">Trial Practice video</span>
+              <span class="text-[#ff6a00]">Beginner Practice video</span>
             </div>
-          </section>
+            <!-- Filled from FEATURED_VIDEOS in assets/js/gallery.js -->
+            <div id="featured-videos" class="grid gap-8 md:grid-cols-2"></div>
+          </div>
+        </section>
 
     <!-- ============ CTA ============ -->
     <section class="pb-20">
