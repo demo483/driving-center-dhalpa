@@ -18,7 +18,7 @@
  *  - Arrow keys work while the slideshow has focus.
  */
 const HERO_VIDEO = {
-  youtubeId: 'skrzYn7BjZo',          
+  youtubeId: 'Qa4duGjkdYk',          
   title: 'Dhalpa Driving Center'
 };
 
