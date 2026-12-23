@@ -46,20 +46,7 @@ const GALLERY_ITEMS = [
 let visibleItems = [];
 
 /** Lightbox state (only used on gallery.html). */
-const lightboxState = {
-  index: 0,
-  lastTrigger: null,
-  isOpen: false,
-  itemsOverride: null
-};
-
-/**
- * Returns the active list of items for the lightbox (featured single video or gallery grid).
- * @returns {Array<object>}
- */
-function getLightboxItems() {
-  return Array.isArray(lightboxState.itemsOverride) ? lightboxState.itemsOverride : visibleItems;
-}
+const lightboxState = { index: 0, lastTrigger: null, isOpen: false };
 
 /**
  * Converts a ratio string such as '3/4' to a number (width / height).
@@ -79,11 +66,6 @@ function youtubeThumbnail(youtubeId) {
 /** Embed address for a video id. Autoplay is only used inside the lightbox, after a click. */
 function youtubeEmbedUrl(youtubeId) {
   return `https://www.youtube.com/embed/${encodeURIComponent(youtubeId)}?autoplay=1&rel=0&playsinline=1`;
-}
-
-/** Watch URL fallback for YouTube videos. */
-function youtubeWatchUrl(youtubeId) {
-  return `https://www.youtube.com/watch?v=${encodeURIComponent(youtubeId)}`;
 }
 
 const PLAY_TRIANGLE_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
@@ -127,28 +109,6 @@ function renderGalleryGrid(grid) {
   grid.querySelectorAll('.video-slot img').forEach((thumb) => thumb.addEventListener('error', () => thumb.remove(), { once: true }));
 }
 
-/**
- * Hydrates featured video thumbnail buttons with the shared play badges and error fallback.
- */
-function initFeaturedVideoThumbnails() {
-  const buttons = document.querySelectorAll('[data-featured-video]');
-  buttons.forEach((btn) => {
-    const badge = btn.querySelector('.video-badge');
-    const play = btn.querySelector('.video-play');
-    if (badge && !badge.querySelector('svg')) {
-      badge.insertAdjacentHTML('afterbegin', PLAY_TRIANGLE_SVG.replace('<svg', '<svg width="12" height="12"'));
-    }
-    if (play && !play.querySelector('svg')) {
-      play.innerHTML = PLAY_TRIANGLE_SVG;
-    }
-
-    const thumb = btn.querySelector('.video-slot img');
-    if (thumb) {
-      thumb.addEventListener('error', () => thumb.remove(), { once: true });
-    }
-  });
-}
-
 /* ----- Lightbox -------------------------------------------------------------- */
 
 /**
@@ -172,7 +132,7 @@ function getLightboxElements() {
 /**
  * Markup for the current lightbox item. Photos use the same image helper as the rest of the site;
  * videos load the YouTube player (autoplay, because the visitor just clicked it).
- * @param {object} item - Entry from GALLERY_ITEMS or a featured video item.
+ * @param {object} item - Entry from GALLERY_ITEMS.
  * @returns {string} HTML for the stage.
  */
 function lightboxMediaHTML(item) {
@@ -180,7 +140,7 @@ function lightboxMediaHTML(item) {
   if (item.type === 'video') {
     const watchUrl = youtubeWatchUrl(item.youtubeId);
     // Opened from a folder (file://): YouTube refuses embedded playback, so explain how to run the site instead.
-    if (typeof OPENED_AS_FILE !== 'undefined' && OPENED_AS_FILE) {
+    if (OPENED_AS_FILE) {
       return `<div class="lb-media lb-fallback" style="${ratioVar}"><div>
           <p><strong>This video can't play when the page is opened from a folder.</strong><br>Open the website from its web address (or a local web server) and it will play right here.</p>
           <a class="btn btn-primary" href="${watchUrl}" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
@@ -202,23 +162,22 @@ function lightboxMediaHTML(item) {
  * @param {object} lightbox - Elements from getLightboxElements().
  */
 function renderLightboxItem(lightbox) {
-  const items = getLightboxItems();
-  const item = items[lightboxState.index];
+  const item = visibleItems[lightboxState.index];
   if (!item) return;
 
   lightbox.stage.classList.add('is-swapping');
-  const delay = typeof PREFERS_REDUCED_MOTION !== 'undefined' && PREFERS_REDUCED_MOTION ? 0 : 180;
+  const delay = PREFERS_REDUCED_MOTION ? 0 : 180;
 
   window.setTimeout(() => {
     lightbox.stage.innerHTML = lightboxMediaHTML(item);
-    if (typeof initMediaFallbacks === 'function') initMediaFallbacks(lightbox.stage);
+    initMediaFallbacks(lightbox.stage);
     lightbox.caption.textContent = item.caption;
-    lightbox.counter.textContent = `${lightboxState.index + 1} / ${items.length}`;
+    lightbox.counter.textContent = `${lightboxState.index + 1} / ${visibleItems.length}`;
     lightbox.stage.classList.remove('is-swapping');
   }, delay);
 
   // Hide the arrow buttons when there is only one item.
-  const hasMultiple = items.length > 1;
+  const hasMultiple = visibleItems.length > 1;
   lightbox.prevButton.classList.toggle('is-disabled-for-single', !hasMultiple);
   lightbox.nextButton.classList.toggle('is-disabled-for-single', !hasMultiple);
 }
@@ -226,12 +185,10 @@ function renderLightboxItem(lightbox) {
 /**
  * Opens the lightbox at a given index.
  * @param {object} lightbox - Elements from getLightboxElements().
- * @param {number} index - Index within the active items list.
+ * @param {number} index - Index within visibleItems.
  * @param {HTMLElement} trigger - Thumbnail button, so focus can return to it.
- * @param {Array<object>|null} [itemsOverride=null] - Optional standalone item list (e.g. featured video).
  */
-function openLightbox(lightbox, index, trigger, itemsOverride = null) {
-  lightboxState.itemsOverride = itemsOverride;
+function openLightbox(lightbox, index, trigger) {
   lightboxState.index = index;
   lightboxState.lastTrigger = trigger;
   lightboxState.isOpen = true;
@@ -252,7 +209,6 @@ function openLightbox(lightbox, index, trigger, itemsOverride = null) {
 function closeLightbox(lightbox) {
   if (!lightboxState.isOpen) return;
   lightboxState.isOpen = false;
-  lightboxState.itemsOverride = null;
 
   lightbox.root.classList.remove('is-open');
   lightbox.root.setAttribute('aria-hidden', 'true');
@@ -271,8 +227,7 @@ function closeLightbox(lightbox) {
  * @param {1|-1} direction - 1 for next, -1 for previous.
  */
 function stepLightbox(lightbox, direction) {
-  const items = getLightboxItems();
-  const total = items.length;
+  const total = visibleItems.length;
   if (total === 0) return;
   lightboxState.index = (lightboxState.index + direction + total) % total;
   renderLightboxItem(lightbox);
@@ -309,41 +264,24 @@ function handleLightboxKeydown(event, lightbox) {
 }
 
 /**
- * Wires the gallery: thumbnail clicks, featured videos, the lightbox, and keyboard controls.
+ * Wires the gallery: thumbnail clicks, the lightbox, and keyboard controls.
  */
 function initGallery() {
   const grid = document.getElementById('gallery-grid');
-  if (grid) {
-    renderGalleryGrid(grid);
+  if (!grid) return;
 
-    // Thumbnail clicks open the lightbox.
-    grid.addEventListener('click', (event) => {
-      const thumbnail = event.target.closest('[data-gallery-index]');
-      if (!thumbnail) return;
-      const lightbox = getLightboxElements();
-      if (lightbox) openLightbox(lightbox, Number(thumbnail.dataset.galleryIndex), thumbnail);
-    });
-  }
+  renderGalleryGrid(grid);
 
-  initFeaturedVideoThumbnails();
+  // Thumbnail clicks open the lightbox.
+  grid.addEventListener('click', (event) => {
+    const thumbnail = event.target.closest('[data-gallery-index]');
+    if (!thumbnail) return;
+    const lightbox = getLightboxElements();
+    if (lightbox) openLightbox(lightbox, Number(thumbnail.dataset.galleryIndex), thumbnail);
+  });
 
   const lightbox = getLightboxElements();
   if (!lightbox) return;
-
-  document.addEventListener('click', (event) => {
-    const videoBtn = event.target.closest('[data-featured-video]');
-    if (!videoBtn) return;
-
-    const videoItem = {
-      type: 'video',
-      youtubeId: videoBtn.dataset.featuredVideo,
-      ratio: videoBtn.dataset.videoRatio || '16/9',
-      title: videoBtn.dataset.videoTitle || 'Practice video',
-      caption: videoBtn.dataset.videoCaption || 'Practice video'
-    };
-
-    openLightbox(lightbox, 0, videoBtn, [videoItem]);
-  });
 
   lightbox.closeButton.addEventListener('click', () => closeLightbox(lightbox));
   lightbox.prevButton.addEventListener('click', () => stepLightbox(lightbox, -1));
